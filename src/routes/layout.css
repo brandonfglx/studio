@@ -1,3 +1,19 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+@theme {
+	--color-general-light: rgb(255, 255, 255);
+	--color-secondary-light: rgb(224, 224, 224);
+
+	--color-general-dark: rgb(32, 32, 32);
+	--color-secondary-dark: rgb(48, 48, 48);
+
+	--color-header: rgb(128, 128, 128);
+}
+
+@layer base {
+	html {
+		@apply bg-general-light text-general-dark dark:bg-general-dark dark:text-general-light
+	}
+}

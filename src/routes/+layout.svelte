@@ -7,6 +7,7 @@
 
 <svelte:head>
 	<link rel="icon" href="" />
+	<title>studio</title>
 </svelte:head>
 
 {@render children()}
