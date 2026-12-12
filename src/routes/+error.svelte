@@ -9,9 +9,9 @@
 		<h1 class="text-9xl font-bold">	
 			Whoops!
 		</h1>
-		<p class="text-2xl">
+		<p class="text-4xl">
 			Something went wrong.
 		</p>
-		<a href="/" class="font-base">Back to Dashboard</a>
+		<a href="/" class="text-sm">Back to Dashboard</a>
 	</div>
 </div>
