@@ -4,6 +4,30 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			() => {
+				try {
+					const raw = localStorage.getItem('studio.settings.v1');
+					const saved = raw ? JSON.parse(raw) : {};
+					const root = document.documentElement;
+					const theme =
+						saved.theme === 'light' || saved.theme === 'dark'
+							? saved.theme
+							: matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light';
+					const scale = typeof saved.textScale === 'number' ? saved.textScale : 1;
+
+					root.classList.toggle('dark', theme === 'dark');
+					root.style.colorScheme = theme;
+					root.style.setProperty('--text-scale', String(scale));
+					root.dataset.font = typeof saved.font === 'string' ? saved.font : 'mono';
+					root.dataset.lineSpacing = saved.lineSpacing === 'large' ? 'large' : 'normal';
+				} catch {
+					console.warn('A parsing issue occurred when trying to apply settings.');
+				}
+			};
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
