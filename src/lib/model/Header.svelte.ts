@@ -1,9 +1,12 @@
-export default interface Header {
+export default interface NavItem {
 	title: string,
 	href: string,
+	desc?: string,
+	img?: string,
+	media?: string,
 }
 
-export const headers: Header[] = [
+export const headers: NavItem[] = [
 	{
 		title: "About",
 		href: "../about"
