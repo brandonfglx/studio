@@ -5,9 +5,11 @@
 @theme {
 	--color-general-light: rgb(255, 255, 255);
 	--color-secondary-light: rgb(224, 224, 224);
+	--color-tertiary-light: rgb(200, 200, 200);
 
 	--color-general-dark: rgb(32, 32, 32);
 	--color-secondary-dark: rgb(48, 48, 48);
+	--color-tertiary-dark: rgb(72, 72, 72);
 
 	--color-header: rgb(128, 128, 128);
 }
