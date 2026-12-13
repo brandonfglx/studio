@@ -22,7 +22,8 @@ export function writeJson(key: string, val: unknown): boolean {
 		localStorage.setItem(key, JSON.stringify(val));
 		return true;
 	} catch (error) {
-		console.warn(`Unable to save user data to '${key}': ${error}`);
+		const msg = error instanceof Error ? error.message : String(error);
+		console.warn(`Unable to save user data to '${key}': ${msg}`);
 		return false;
 	}
 }

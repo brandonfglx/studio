@@ -10,6 +10,7 @@ import type { CodeLanguage } from '#lib/model/session.ts';
 
 export const CODE_LANGUAGES: ReadonlyArray<{ id: CodeLanguage; label: string }> = [
 	{ id: 'js', label: 'JavaScript' },
+	{ id: 'ts', label: 'TypeScript' },
 	{ id: 'py', label: 'Python' },
 	{ id: 'html', label: 'HTML' },
 	{ id: 'css', label: 'CSS' },

@@ -8,5 +8,5 @@ export function countChars(val: string): number {
 }
 
 export function countLines(val: string): number {
-	return val.split("\n").length;
+	return val.split('\n').length;
 }

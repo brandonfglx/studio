@@ -79,7 +79,7 @@ export function parseQuizJson(raw: string, kind: 'multi' | 'short'): QuizParseRe
 			}
 
 			const answer = entry.answer;
-			let correct = -1;
+			let correct: number;
 
 			if (typeof answer === 'number' && Number.isInteger(answer)) {
 				correct = answer;
@@ -94,6 +94,8 @@ export function parseQuizJson(raw: string, kind: 'multi' | 'short'): QuizParseRe
 				errors.push(`${label}: invalid answer`);
 				return;
 			}
+
+			questions.push({ question, option: options, answer: correct });
 		});
 
 		if (errors.length) {
