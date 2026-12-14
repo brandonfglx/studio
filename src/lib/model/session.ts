@@ -1,4 +1,4 @@
-import type { StudioKind } from './Studios.svelte.ts';
+import type { StudioKind } from '#lib/model/Studios.svelte.ts';
 
 export type TimerStatus = 'idle' | 'running' | 'paused' | 'expired' | 'finished';
 

@@ -1,5 +1,8 @@
-import type { MultiQuestion, QuizData, ShortQuestion } from '../model/session';
-import { isRecord } from './store';
+import type { MultiQuestion, QuizData, ShortQuestion } from '#lib/model/session.ts';
+import { isRecord } from '#lib/utils/store.ts';
+
+const MAX_QUIZ_JSON_LENGTH = 1_000_000;
+const MAX_QUESTIONS = 500;
 
 export type QuizType = 'multi' | 'short';
 
@@ -18,6 +21,10 @@ export type QuizParseResult = ParseOk | ParseFail;
 export function parseQuizJson(raw: string, kind: QuizType): QuizParseResult {
 	if (!raw.trim()) {
 		return { ok: false, errors: ['Paste or upload JSON first.'] };
+	}
+
+	if (raw.length > MAX_QUIZ_JSON_LENGTH) {
+		return { ok: false, errors: ['JSON is too large (max 1 MB).'] };
 	}
 
 	let parsed: unknown;
@@ -43,6 +50,10 @@ export function parseQuizJson(raw: string, kind: QuizType): QuizParseResult {
 
 	if (rawQs.length === 0) {
 		return { ok: false, errors: ['No questions found'] };
+	}
+
+	if (rawQs.length > MAX_QUESTIONS) {
+		return { ok: false, errors: [`Too many questions (max ${MAX_QUESTIONS}).`] };
 	}
 
 	const title = typeof root.title === 'string' && root.title.trim() ? root.title.trim() : undefined;

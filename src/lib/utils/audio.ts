@@ -21,7 +21,7 @@ export function unlockAudio(): void {
 	}
 }
 
-export function playBeep(): void {
+export async function playBeep(): Promise<void> {
 	const ctx = getContext();
 
 	if (!ctx) {
@@ -29,21 +29,37 @@ export function playBeep(): void {
 	}
 
 	if (ctx.state === 'suspended') {
-		void ctx.resume();
+		try {
+			await ctx.resume();
+		} catch {
+			return;
+		}
 	}
 
-	const now = ctx.currentTime;
-	const oscillator = ctx.createOscillator();
-	const gain = ctx.createGain();
+	if (ctx.state !== 'running') {
+		return;
+	}
 
-	oscillator.type = 'sine';
-	oscillator.frequency.setValueAtTime(880, now);
-	gain.gain.setValueAtTime(0.0001, now);
-	gain.gain.exponentialRampToValueAtTime(0.2, now + 0.01);
-	gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+	// Ring three times so a single missed beep doesn't go unnoticed.
+	const pulses = 3;
+	const beepDuration = 0.35;
+	const gap = 0.15;
+	const startAt = ctx.currentTime;
 
-	oscillator.connect(gain);
-	gain.connect(ctx.destination);
-	oscillator.start(now);
-	oscillator.stop(now + 0.36);
+	for (let i = 0; i < pulses; i++) {
+		const start = startAt + i * (beepDuration + gap);
+		const oscillator = ctx.createOscillator();
+		const gain = ctx.createGain();
+
+		oscillator.type = 'sine';
+		oscillator.frequency.setValueAtTime(880, start);
+		gain.gain.setValueAtTime(0.0001, start);
+		gain.gain.exponentialRampToValueAtTime(0.25, start + 0.01);
+		gain.gain.exponentialRampToValueAtTime(0.0001, start + beepDuration);
+
+		oscillator.connect(gain);
+		gain.connect(ctx.destination);
+		oscillator.start(start);
+		oscillator.stop(start + beepDuration + 0.01);
+	}
 }

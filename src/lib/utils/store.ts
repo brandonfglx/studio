@@ -1,7 +1,7 @@
 import { browser } from '$app/env';
 import { isStudioKind, type StudioKind } from '#lib/model/Studios.svelte.ts';
-import type { SessionMeta, StudioSession } from '../model/session';
-import { readJson, clear, writeJson } from './storage';
+import type { SessionMeta, StudioSession, TimerData, TimerStatus } from '#lib/model/session.ts';
+import { readJson, clear, writeJson } from '#lib/utils/storage.ts';
 
 const INDEX_KEY = 'studio.sessions.index.v1';
 const MAX_SESSIONS = 50;
@@ -35,6 +35,106 @@ export function loadSessionIndex(): SessionMeta[] {
 	return val.filter(isSessionMeta).sort((a, b) => b.updated - a.updated);
 }
 
+const TIMER_STATUSES: readonly TimerStatus[] = ['idle', 'running', 'paused', 'expired', 'finished'];
+
+function isFiniteNumber(val: unknown): val is number {
+	return typeof val === 'number' && Number.isFinite(val);
+}
+
+function isTimerData(val: unknown): val is TimerData {
+	return (
+		isRecord(val) &&
+		(val.duration === undefined || (isFiniteNumber(val.duration) && val.duration >= 0)) &&
+		isFiniteNumber(val.remaining) &&
+		val.remaining >= 0 &&
+		(val.endsAt === undefined || isFiniteNumber(val.endsAt)) &&
+		typeof val.status === 'string' &&
+		(TIMER_STATUSES as readonly string[]).includes(val.status)
+	);
+}
+
+function isBaseSession(val: Record<string, unknown>, id: string): boolean {
+	return (
+		val.id === id &&
+		isStudioKind(val.kind) &&
+		typeof val.title === 'string' &&
+		isFiniteNumber(val.created) &&
+		isFiniteNumber(val.updated) &&
+		isTimerData(val.timer)
+	);
+}
+
+function isQuizData(val: unknown, kind: 'multi' | 'short'): boolean {
+	if (
+		!isRecord(val) ||
+		val.kind !== kind ||
+		!Array.isArray(val.questions) ||
+		val.questions.length === 0
+	) {
+		return false;
+	}
+
+	if (val.title !== undefined && typeof val.title !== 'string') {
+		return false;
+	}
+
+	return val.questions.every((question) => {
+		if (!isRecord(question) || typeof question.question !== 'string') {
+			return false;
+		}
+
+		if (kind === 'multi') {
+			return (
+				Array.isArray(question.option) &&
+				question.option.every((option) => typeof option === 'string') &&
+				typeof question.answer === 'number' &&
+				Number.isInteger(question.answer)
+			);
+		}
+
+		return (
+			Array.isArray(question.accepted) &&
+			question.accepted.every((answer) => typeof answer === 'string')
+		);
+	});
+}
+
+function isStudioSession(val: unknown, id: string): val is StudioSession {
+	if (!isRecord(val) || !isBaseSession(val, id)) {
+		return false;
+	}
+
+	switch (val.kind) {
+		case 'essay':
+			return (
+				typeof val.content === 'string' &&
+				typeof val.mode === 'string' &&
+				(val.pdf === undefined || typeof val.pdf === 'string')
+			);
+		case 'code':
+			return (
+				typeof val.content === 'string' &&
+				typeof val.lang === 'string' &&
+				(val.pdf === undefined || typeof val.pdf === 'string')
+			);
+		case 'multi':
+		case 'short':
+			return (
+				isQuizData(val.quiz, val.kind) &&
+				(val.answers === undefined ||
+					val.answers === null ||
+					(isRecord(val.answers) &&
+						Object.values(val.answers).every(
+							(answer) => typeof answer === 'number' || typeof answer === 'string'
+						))) &&
+				(val.currIndex === undefined || isFiniteNumber(val.currIndex)) &&
+				typeof val.submitted === 'boolean'
+			);
+		default:
+			return false;
+	}
+}
+
 export function loadSession<T extends StudioSession>(id: string): T | null {
 	if (!browser) {
 		return null;
@@ -42,7 +142,7 @@ export function loadSession<T extends StudioSession>(id: string): T | null {
 
 	const val = readJson<unknown>(sessionKey(id), null);
 
-	if (!isRecord(val) || val.id !== id) {
+	if (!isStudioSession(val, id)) {
 		return null;
 	}
 
@@ -117,5 +217,5 @@ export function defaultSessionTitle(label: string): string {
 		day: 'numeric'
 	});
 
-	return `${label} -  ${date}`;
+	return `${label} - ${date}`;
 }

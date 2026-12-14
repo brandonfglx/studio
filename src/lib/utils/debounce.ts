@@ -1,6 +1,5 @@
 export interface DebouncedSaver {
 	schedule: () => void;
-	flush: () => void;
 	cancel: () => void;
 }
 
@@ -14,11 +13,6 @@ export function createDebouncedSaver(fn: () => void, delay = 750): DebouncedSave
 		}
 	};
 
-	const flush = () => {
-		cancel();
-		fn();
-	};
-
 	const schedule = () => {
 		cancel();
 		timeout = setTimeout(() => {
@@ -27,5 +21,5 @@ export function createDebouncedSaver(fn: () => void, delay = 750): DebouncedSave
 		}, delay);
 	};
 
-	return { schedule, flush, cancel };
+	return { schedule, cancel };
 }

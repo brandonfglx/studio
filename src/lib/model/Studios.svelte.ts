@@ -1,6 +1,9 @@
+import type { RouteId } from '$app/types';
+
 export type StudioKind = 'essay' | 'code' | 'multi' | 'short';
 
-export type AppPath = '/' | '/settings' | '/studios' | '/essay' | '/code' | '/multi' | '/short';
+// Derived from SvelteKit's generated route types so it can never drift from the actual routes.
+export type AppPath = RouteId;
 
 // Base for every studio instance - common information is shown on the user's sidebar
 export default interface Studio {
@@ -17,7 +20,7 @@ export const studios: Studio[] = [
 		kind: 'essay',
 		title: 'Essay',
 		href: '/essay',
-		desc: 'A straight-forward simple or advanced text input for writting essays. A PDF can be placed along side the input. Can be timed or untimed.',
+		desc: 'A straightforward simple or advanced text input for writing essays. A PDF can be placed alongside the input. Can be timed or untimed.',
 		img: '/media/essay/img.png',
 		media: '/media/essay/gif.gif'
 	},
@@ -25,7 +28,7 @@ export const studios: Studio[] = [
 		kind: 'multi',
 		title: 'Multi',
 		href: '/multi',
-		desc: 'An easy-to-use multiple choice question interface. Import your own questions using JSON or create them using the Creator. Can be timed or untimed.',
+		desc: 'An easy-to-use multiple choice question interface. Import your own questions using JSON. Can be timed or untimed.',
 		img: '/media/multi/img.png',
 		media: '/media/multi/multi.gif'
 	},
@@ -33,7 +36,7 @@ export const studios: Studio[] = [
 		kind: 'short',
 		title: 'Short',
 		href: '/short',
-		desc: 'A simple interface for short answer questions. Import your questions using JSON or create them using the Creator. Can be timed or untimed.',
+		desc: 'A simple interface for short answer questions. Import your questions using JSON. Can be timed or untimed.',
 		img: '/media/short/img.png',
 		media: '/media/short/gif.gif'
 	},
@@ -41,7 +44,7 @@ export const studios: Studio[] = [
 		kind: 'code',
 		title: 'Code',
 		href: '/code',
-		desc: 'A simple interface for testing coding skills. Includes a basic code edtior with highlighting for some languages. A PDF can be placed along side the input. Can be timed or untimed.',
+		desc: 'A simple interface for testing coding skills. Includes a basic code editor with highlighting for some languages. A PDF can be placed alongside the input. Can be timed or untimed.',
 		img: '/media/code/img.png',
 		media: '/media/code/gif.gif'
 	}
