@@ -1,7 +1,7 @@
 <div align="center">
 	<h1>studio</h1>
 	<picture>
-		<img src="./resources/demo/demo.gif" alt="studio demo">
+		<img src="./resources/demo/demo.png" alt="studio demo">
 	</picture>
 	<h2>A dashboard with "studios" for timed writing, coding, or studying</h2>
 </div>
