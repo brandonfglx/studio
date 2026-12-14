@@ -121,7 +121,7 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<button
 			type="button"
-			class="rounded-full bg-header px-4 py-2 font-semibold transition-colors hover:bg-header/60"
+			class="rounded-full bg-accent px-4 py-2 font-semibold text-general-light transition-colors hover:bg-accent-hover dark:bg-accent-dark dark:text-general-dark dark:hover:bg-accent-dark-hover"
 			onclick={check}
 		>
 			Check JSON

@@ -31,10 +31,6 @@
 	}
 
 	function removeSession(session: SessionMeta) {
-		if (!confirm(`Delete "${session.title}"? This cannot be undone.`)) {
-			return;
-		}
-
 		deleteSession(session.id);
 		refresh();
 	}

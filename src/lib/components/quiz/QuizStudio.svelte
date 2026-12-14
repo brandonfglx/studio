@@ -99,14 +99,6 @@
 			return;
 		}
 
-		if (!session.submitted) {
-			if (!confirmSubmit()) {
-				return;
-			}
-
-			doSubmit();
-		}
-
 		void goto(resolve('/'));
 	}
 

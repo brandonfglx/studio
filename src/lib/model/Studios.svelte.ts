@@ -21,32 +21,32 @@ export const studios: Studio[] = [
 		title: 'Essay',
 		href: '/essay',
 		desc: 'A straightforward simple or advanced text input for writing essays. A PDF can be placed alongside the input. Can be timed or untimed.',
-		img: '/media/essay/img.png',
-		media: '/media/essay/gif.gif'
+		img: '/resources/media/essay/img.png',
+		media: '/resources/media/essay/gif.gif'
 	},
 	{
 		kind: 'multi',
 		title: 'Multi',
 		href: '/multi',
 		desc: 'An easy-to-use multiple choice question interface. Import your own questions using JSON. Can be timed or untimed.',
-		img: '/media/multi/img.png',
-		media: '/media/multi/multi.gif'
+		img: '/resources/media/multi/img.png',
+		media: '/resources/media/multi/gif.gif'
 	},
 	{
 		kind: 'short',
 		title: 'Short',
 		href: '/short',
 		desc: 'A simple interface for short answer questions. Import your questions using JSON. Can be timed or untimed.',
-		img: '/media/short/img.png',
-		media: '/media/short/gif.gif'
+		img: '/resources/media/short/img.png',
+		media: '/resources/media/short/gif.gif'
 	},
 	{
 		kind: 'code',
 		title: 'Code',
 		href: '/code',
 		desc: 'A simple interface for testing coding skills. Includes a basic code editor with highlighting for some languages. A PDF can be placed alongside the input. Can be timed or untimed.',
-		img: '/media/code/img.png',
-		media: '/media/code/gif.gif'
+		img: '/resources/media/code/img.png',
+		media: '/resources/media/code/gif.gif'
 	}
 ];
 

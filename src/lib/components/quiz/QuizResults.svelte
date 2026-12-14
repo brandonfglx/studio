@@ -33,7 +33,10 @@
 			class="mt-3 h-2 overflow-hidden rounded-full bg-tertiary-light dark:bg-tertiary-dark"
 			aria-hidden="true"
 		>
-			<div class="h-full rounded-full bg-header" style={`width: ${percent}%`}></div>
+			<div
+				class="h-full rounded-full bg-accent dark:bg-accent-dark"
+				style={`width: ${percent}%`}
+			></div>
 		</div>
 	</div>
 
@@ -89,8 +92,8 @@
 
 	<div class="flex flex-wrap gap-2 pb-2">
 		<a
-			href={resolve('/studios')}
-			class="rounded-full bg-header px-4 py-2 font-semibold transition-colors hover:bg-header/60"
+			href={resolve(quiz.kind === 'multi' ? '/multi' : '/short')}
+			class="rounded-full bg-accent px-4 py-2 font-semibold text-general-light transition-colors hover:bg-accent-hover dark:bg-accent-dark dark:text-general-dark dark:hover:bg-accent-dark-hover"
 		>
 			New quiz
 		</a>
