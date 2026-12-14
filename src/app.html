@@ -4,8 +4,16 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<style>
+			html {
+				background-color: #fff;
+			}
+			html.dark {
+				background-color: rgb(32, 32, 32);
+			}
+		</style>
 		<script>
-			() => {
+			(() => {
 				try {
 					const raw = localStorage.getItem('studio.settings.v1');
 					const saved = raw ? JSON.parse(raw) : {};
@@ -26,7 +34,7 @@
 				} catch {
 					console.warn('A parsing issue occurred when trying to apply settings.');
 				}
-			};
+			})();
 		</script>
 		%sveltekit.head%
 	</head>

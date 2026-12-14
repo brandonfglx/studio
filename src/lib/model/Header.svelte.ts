@@ -1,14 +1,16 @@
+import type { AppPath } from './Studios.svelte';
+
 export default interface NavItem {
-	title: string,
-	href: string,
-	desc?: string,
-	img?: string,
-	media?: string,
+	title: string;
+	href: AppPath;
+	desc?: string;
+	img?: string;
+	media?: string;
 }
 
 export const headers: NavItem[] = [
 	{
-		title: "About",
-		href: "../about"
+		title: 'Settings',
+		href: '/settings'
 	}
 ];

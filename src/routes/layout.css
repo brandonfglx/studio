@@ -14,6 +14,12 @@
 	--color-tertiary-dark: rgb(72, 72, 72);
 
 	--color-header: rgb(128, 128, 128);
+	--color-header-dark: rgb(52, 52, 52);
+
+	--color-accent: rgb(66, 80, 76);
+	--color-accent-hover: rgb(48, 62, 58);
+	--color-accent-dark: rgb(156, 168, 164);
+	--color-accent-dark-hover: rgb(134, 146, 142);
 }
 
 @layer base {
@@ -114,10 +120,15 @@
 	background-color: var(--color-tertiary-light);
 }
 
-.writing-editor .bytemd-preview,
 .writing-editor .bytemd .CodeMirror {
 	color: var(--color-general-dark);
 	background-color: var(--color-general-light);
+}
+
+/* Output pane gets the panel tint so it differs from the writing sheet */
+.writing-editor .bytemd-preview {
+	color: var(--color-general-dark);
+	background-color: var(--color-secondary-light);
 }
 
 .writing-editor .markdown-body {
@@ -134,13 +145,18 @@
 .dark .writing-editor .bytemd-toolbar,
 .dark .writing-editor .bytemd-status {
 	border-color: rgb(255 255 255 / 0.12);
-	background-color: var(--color-tertiary-dark);
+	background-color: rgb(40 40 40);
 }
 
-.dark .writing-editor .bytemd-preview,
 .dark .writing-editor .bytemd .CodeMirror {
 	color: var(--color-general-light);
 	background-color: var(--color-general-dark);
+}
+
+/* Output pane gets the panel tint so it differs from the writing sheet */
+.dark .writing-editor .bytemd-preview {
+	color: var(--color-general-light);
+	background-color: var(--color-secondary-dark);
 }
 
 .dark .writing-editor .markdown-body {
@@ -149,5 +165,271 @@
 
 .dark .writing-editor .bytemd .CodeMirror-gutters {
 	border-color: rgb(255 255 255 / 0.1);
-	background-color: var(--color-tertiary-dark);
+	background-color: rgb(40 40 40);
+}
+
+/* Neutral focus ring: @tailwindcss/forms defaults to a blue-600 ring/border on :focus */
+:where(input, select, textarea):focus {
+	border-color: rgb(128 128 128 / 0.65);
+	box-shadow: 0 0 0 1px rgb(128 128 128 / 0.45);
+}
+
+/* ByteMD's light-theme hover/active/dropdown colours glare on the dark toolbar */
+.dark .writing-editor .bytemd-toolbar-icon:hover,
+.dark .writing-editor .bytemd-dropdown-item:hover,
+.dark .writing-editor .bytemd-toc-active {
+	background-color: rgb(255 255 255 / 0.08);
+}
+
+.dark .writing-editor .bytemd-toolbar-icon-active,
+.dark .writing-editor .bytemd-toolbar-tab-active,
+.dark .writing-editor .bytemd-toc-active,
+.dark .writing-editor .bytemd-sidebar-close:hover,
+.dark .writing-editor .bytemd-status-right span:hover {
+	color: var(--color-general-light);
+}
+
+.dark .writing-editor .bytemd-sidebar,
+.dark .writing-editor .bytemd-split .bytemd-preview,
+.dark .writing-editor .bytemd-dropdown-title {
+	border-color: rgb(255 255 255 / 0.12);
+}
+
+.dark .writing-editor .bytemd-dropdown-title {
+	color: inherit;
+}
+
+.dark .writing-editor .bytemd-editor .CodeMirror pre.CodeMirror-placeholder {
+	color: rgb(255 255 255 / 0.4);
+}
+
+.dark .writing-editor .CodeMirror-cursor {
+	border-left-color: var(--color-general-light);
+}
+
+.dark .writing-editor .CodeMirror-activeline-background {
+	background-color: rgb(255 255 255 / 0.04);
+}
+
+.dark .writing-editor .CodeMirror .CodeMirror-selected,
+.dark .writing-editor .CodeMirror ::selection {
+	background-color: rgb(255 255 255 / 0.16);
+}
+
+.dark .writing-editor .CodeMirror-scrollbar-filler,
+.dark .writing-editor .CodeMirror-gutter-filler {
+	background-color: rgb(40 40 40);
+}
+
+/* ByteMD dropdowns/tooltips render in a body-level tippy popper (light-border theme = white) */
+.dark .tippy-box[data-theme~='light-border'] {
+	background-color: rgb(40 40 40);
+	color: var(--color-general-light);
+	border-color: rgb(255 255 255 / 0.12);
+}
+
+.dark .tippy-box[data-theme~='light-border'] > .tippy-backdrop {
+	background-color: rgb(40 40 40);
+}
+
+.dark .tippy-box[data-theme~='light-border'][data-placement^='top'] > .tippy-arrow::before {
+	border-top-color: rgb(40 40 40);
+}
+
+.dark .tippy-box[data-theme~='light-border'][data-placement^='bottom'] > .tippy-arrow::before {
+	border-bottom-color: rgb(40 40 40);
+}
+
+/* CodeMirror's default token colours are dark-on-white (#00f, #708, #a11…) and unreadable on the dark sheet */
+.dark .writing-editor .cm-s-default [class*='cm-'] {
+	color: inherit;
+}
+
+.dark .writing-editor .cm-s-default .cm-header {
+	color: var(--color-accent-dark);
+	font-size: 1.125em;
+}
+
+.dark .writing-editor .cm-s-default .cm-quote,
+.dark .writing-editor .cm-s-default .cm-comment {
+	color: rgb(255 255 255 / 0.55);
+	font-style: italic;
+}
+
+.dark .writing-editor .cm-s-default .cm-link {
+	color: var(--color-accent-dark);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/*
+	ByteMD ships no .markdown-body element styles (it expects github-markdown-css),
+	so Tailwind preflight leaves headings/lists/code flat.
+*/
+.writing-editor .markdown-body > :first-child {
+	margin-top: 0;
+}
+
+.writing-editor .markdown-body h1,
+.writing-editor .markdown-body h2,
+.writing-editor .markdown-body h3,
+.writing-editor .markdown-body h4,
+.writing-editor .markdown-body h5,
+.writing-editor .markdown-body h6 {
+	margin: 1.25em 0 0.5em;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.writing-editor .markdown-body h1 {
+	font-size: 1.75em;
+	padding-bottom: 0.3em;
+	border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.writing-editor .markdown-body h2 {
+	font-size: 1.375em;
+	padding-bottom: 0.3em;
+	border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.writing-editor .markdown-body h3 {
+	font-size: 1.2em;
+}
+
+.writing-editor .markdown-body h4 {
+	font-size: 1.05em;
+}
+
+.writing-editor .markdown-body h5 {
+	font-size: 0.95em;
+}
+
+.writing-editor .markdown-body h6 {
+	font-size: 0.9em;
+	color: rgb(0 0 0 / 0.55);
+}
+
+.writing-editor .markdown-body p {
+	margin: 0.75em 0;
+}
+
+.writing-editor .markdown-body ul {
+	margin: 0.75em 0;
+	padding-left: 1.5em;
+	list-style: disc;
+}
+
+.writing-editor .markdown-body ol {
+	margin: 0.75em 0;
+	padding-left: 1.5em;
+	list-style: decimal;
+}
+
+.writing-editor .markdown-body li + li {
+	margin-top: 0.25em;
+}
+
+.writing-editor .markdown-body strong {
+	font-weight: 700;
+}
+
+.writing-editor .markdown-body a {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.writing-editor .markdown-body blockquote {
+	margin: 0.75em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(128 128 128 / 0.5);
+	color: rgb(0 0 0 / 0.6);
+}
+
+.writing-editor .markdown-body code {
+	padding: 0.15em 0.35em;
+	border-radius: 0.375rem;
+	background-color: rgb(0 0 0 / 0.08);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.875em;
+}
+
+.writing-editor .markdown-body pre {
+	margin: 0.75em 0;
+	padding: 1em;
+	overflow: auto;
+	border-radius: 0.75rem;
+	background-color: rgb(0 0 0 / 0.06);
+}
+
+.writing-editor .markdown-body pre code {
+	padding: 0;
+	background-color: transparent;
+}
+
+.writing-editor .markdown-body hr {
+	margin: 1.5em 0;
+	border: 0;
+	border-top: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.writing-editor .markdown-body img {
+	max-width: 100%;
+	height: auto;
+}
+
+.writing-editor .markdown-body table {
+	margin: 0.75em 0;
+	border-collapse: collapse;
+}
+
+.writing-editor .markdown-body th,
+.writing-editor .markdown-body td {
+	padding: 0.4em 0.75em;
+	border: 1px solid rgb(0 0 0 / 0.15);
+}
+
+.writing-editor .markdown-body th {
+	background-color: rgb(0 0 0 / 0.05);
+	font-weight: 700;
+}
+
+.dark .writing-editor .markdown-body h1,
+.dark .writing-editor .markdown-body h2 {
+	border-bottom-color: rgb(255 255 255 / 0.15);
+}
+
+.dark .writing-editor .markdown-body h6 {
+	color: rgb(255 255 255 / 0.55);
+}
+
+.dark .writing-editor .markdown-body a {
+	color: var(--color-accent-dark);
+}
+
+.dark .writing-editor .markdown-body blockquote {
+	border-left-color: rgb(255 255 255 / 0.25);
+	color: rgb(255 255 255 / 0.65);
+}
+
+.dark .writing-editor .markdown-body code {
+	background-color: rgb(255 255 255 / 0.12);
+}
+
+.dark .writing-editor .markdown-body pre {
+	background-color: rgb(255 255 255 / 0.08);
+}
+
+.dark .writing-editor .markdown-body hr {
+	border-top-color: rgb(255 255 255 / 0.15);
+}
+
+.dark .writing-editor .markdown-body th,
+.dark .writing-editor .markdown-body td {
+	border-color: rgb(255 255 255 / 0.15);
+}
+
+.dark .writing-editor .markdown-body th {
+	background-color: rgb(255 255 255 / 0.06);
 }

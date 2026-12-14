@@ -1,6 +1,8 @@
 import type { MultiQuestion, QuizData, ShortQuestion } from '../model/session';
 import { isRecord } from './store';
 
+export type QuizType = 'multi' | 'short';
+
 interface ParseOk {
 	ok: true;
 	quiz: QuizData;
@@ -13,7 +15,7 @@ interface ParseFail {
 
 export type QuizParseResult = ParseOk | ParseFail;
 
-export function parseQuizJson(raw: string, kind: 'multi' | 'short'): QuizParseResult {
+export function parseQuizJson(raw: string, kind: QuizType): QuizParseResult {
 	if (!raw.trim()) {
 		return { ok: false, errors: ['Paste or upload JSON first.'] };
 	}
