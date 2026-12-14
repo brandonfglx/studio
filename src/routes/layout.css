@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
-@plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -15,6 +14,7 @@
 
 	--color-header: rgb(128, 128, 128);
 	--color-header-dark: rgb(52, 52, 52);
+	--color-toolbar-dark: rgb(40, 40, 40);
 
 	--color-accent: rgb(66, 80, 76);
 	--color-accent-hover: rgb(48, 62, 58);
@@ -56,7 +56,6 @@
 
 	body {
 		min-height: 100dvh;
-		min-width: 100dvw;
 	}
 
 	:focus-visible {
@@ -81,7 +80,7 @@
 	}
 
 	.timer-flash {
-		animation: timer-flash 1s ease-in-out 2;
+		animation: timer-flash 1s ease-in-out infinite;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -110,7 +109,7 @@
 	border: 0;
 	border-radius: 1rem;
 	color: inherit;
-	background-color: var(--color-general-light);
+	background-color: var(--color-secondary-light);
 	font-family: var(--font);
 }
 
@@ -122,10 +121,9 @@
 
 .writing-editor .bytemd .CodeMirror {
 	color: var(--color-general-dark);
-	background-color: var(--color-general-light);
+	background-color: var(--color-secondary-light);
 }
 
-/* Output pane gets the panel tint so it differs from the writing sheet */
 .writing-editor .bytemd-preview {
 	color: var(--color-general-dark);
 	background-color: var(--color-secondary-light);
@@ -139,21 +137,20 @@
 
 .dark .writing-editor .bytemd {
 	color: var(--color-general-light);
-	background-color: var(--color-general-dark);
+	background-color: var(--color-secondary-dark);
 }
 
 .dark .writing-editor .bytemd-toolbar,
 .dark .writing-editor .bytemd-status {
 	border-color: rgb(255 255 255 / 0.12);
-	background-color: rgb(40 40 40);
+	background-color: var(--color-toolbar-dark);
 }
 
 .dark .writing-editor .bytemd .CodeMirror {
 	color: var(--color-general-light);
-	background-color: var(--color-general-dark);
+	background-color: var(--color-secondary-dark);
 }
 
-/* Output pane gets the panel tint so it differs from the writing sheet */
 .dark .writing-editor .bytemd-preview {
 	color: var(--color-general-light);
 	background-color: var(--color-secondary-dark);
@@ -165,13 +162,22 @@
 
 .dark .writing-editor .bytemd .CodeMirror-gutters {
 	border-color: rgb(255 255 255 / 0.1);
-	background-color: rgb(40 40 40);
+	background-color: var(--color-toolbar-dark);
 }
 
 /* Neutral focus ring: @tailwindcss/forms defaults to a blue-600 ring/border on :focus */
 :where(input, select, textarea):focus {
 	border-color: rgb(128 128 128 / 0.65);
 	box-shadow: 0 0 0 1px rgb(128 128 128 / 0.45);
+}
+
+/* Simple essay surface: no outline or ring in any state (the caret indicates focus) */
+.simple-editor,
+.simple-editor:focus,
+.simple-editor:focus-visible {
+	border-color: transparent;
+	box-shadow: none;
+	outline: none;
 }
 
 /* ByteMD's light-theme hover/active/dropdown colours glare on the dark toolbar */
@@ -218,26 +224,48 @@
 
 .dark .writing-editor .CodeMirror-scrollbar-filler,
 .dark .writing-editor .CodeMirror-gutter-filler {
-	background-color: rgb(40 40 40);
+	background-color: var(--color-toolbar-dark);
 }
 
 /* ByteMD dropdowns/tooltips render in a body-level tippy popper (light-border theme = white) */
 .dark .tippy-box[data-theme~='light-border'] {
-	background-color: rgb(40 40 40);
+	background-color: var(--color-toolbar-dark);
 	color: var(--color-general-light);
 	border-color: rgb(255 255 255 / 0.12);
 }
 
 .dark .tippy-box[data-theme~='light-border'] > .tippy-backdrop {
-	background-color: rgb(40 40 40);
+	background-color: var(--color-toolbar-dark);
 }
 
 .dark .tippy-box[data-theme~='light-border'][data-placement^='top'] > .tippy-arrow::before {
-	border-top-color: rgb(40 40 40);
+	border-top-color: var(--color-toolbar-dark);
 }
 
 .dark .tippy-box[data-theme~='light-border'][data-placement^='bottom'] > .tippy-arrow::before {
-	border-bottom-color: rgb(40 40 40);
+	border-bottom-color: var(--color-toolbar-dark);
+}
+
+/* CodeMirror's default token colours are harsh (#00f, #708, #a11…); soften them for the light sheet */
+.writing-editor .cm-s-default [class*='cm-'] {
+	color: inherit;
+}
+
+.writing-editor .cm-s-default .cm-header {
+	color: var(--color-accent);
+	font-size: 1.125em;
+}
+
+.writing-editor .cm-s-default .cm-quote,
+.writing-editor .cm-s-default .cm-comment {
+	color: rgb(0 0 0 / 0.55);
+	font-style: italic;
+}
+
+.writing-editor .cm-s-default .cm-link {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: 2px;
 }
 
 /* CodeMirror's default token colours are dark-on-white (#00f, #708, #a11…) and unreadable on the dark sheet */
