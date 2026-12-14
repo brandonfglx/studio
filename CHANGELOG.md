@@ -1,4 +1,7 @@
-# Release v0.0.1
+# Release v0.1.1
+This release contains a hotfix to resolve an issue when trying to fetch media during pre-rendering.
+
+# Release v0.1.0
 
 What's new:
 
