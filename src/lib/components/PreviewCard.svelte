@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import type Studio from '#lib/model/Studios.svelte.ts';
 	import { isFavorite, toggleFavorite } from '#lib/state/favorite.svelte.ts';
 	import { onMount } from 'svelte';
@@ -69,7 +69,7 @@
 		{#if item.media.trim().replaceAll('/', '').endsWith('gif')}
 			<img
 				class="flex-1 object-cover text-center"
-				src={item.media}
+				src={asset(item.media)}
 				alt={item.title}
 				transition:fade={{ duration: 100 }}
 			/>
@@ -83,13 +83,13 @@
 				transition:fade={{ duration: 100 }}
 			>
 				<source
-					src={item.media}
+					src={asset(item.media)}
 					type={'video/' + item.media.trim().substring(item.media.trim().lastIndexOf('.') + 1)}
 				/>
 			</video>
 		{/if}
 	{:else if item.img}
-		<img class="flex-1 object-cover text-center" src={item.img} alt={item.title} />
+		<img class="flex-1 object-cover text-center" src={asset(item.img)} alt={item.title} />
 	{/if}
 	<!-- Title & Description -->
 	<div class="p-2">
